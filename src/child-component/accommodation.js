@@ -3,14 +3,14 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 import "./wholechild.css";
 
-// ✅ Keep filenames SMALL LETTERS (important)
-import pool from "../images/pool-bar.webp";
-import executive from "../images/executive.webp";
-import palace from "../images/palace.webp";
-import royal from "../images/royal.webp";
-import garden from "../images/garden.webp";
-import king from "../images/king.webp";
-import ocean from "../images/ocean.webp";
+
+import pool from "../assets/pool.webp";
+import executive from "../assets/executive.webp";
+import palace from "../assets/palace.webp";
+import royal from "../assets/royal.webp";
+import garden from "../assets/garden.webp";
+import king from "../assets/king.webp";
+import ocean from "../assets/ocean.webp";
 
 function Accommodation() {
 
