@@ -1,61 +1,93 @@
-import Main from "../assets/hotel.mp4";
+import React from "react";
 import "./wholechild.css";
+
+import img1 from "../assets/hotel.jpg";
+import img2 from "../assets/pool.webp";
+import img3 from "../assets/garden.webp";
 
 function Home() {
   return (
     <>
-      <video autoPlay muted loop playsInline className="bg-video">
-        <source src={Main} type="video/mp4" />
-      </video>
 
-      <div className="video-overlay"></div>
+      <div className="split-home">
 
-      <div className="container booking-wrapper">
-        <div className="row justify-content-center">
-          <div className="col-lg-10">
+        <div className="left">
+          <h1>
+            Experience <br/> Timeless Luxury
+          </h1>
+          <p>
+            Discover elegance, comfort, and unforgettable moments by the sea.
+          </p>
+          <button className="btn btn-dark mt-3">Explore</button>
+        </div>
 
-            <form className="booking-form shadow" onSubmit={(e) => e.preventDefault()}>
-              <div className="row g-3 align-items-end">
+        <div className="right">
+          <img src={img1} alt="hotel"/>
+        </div>
 
-                <div className="col-md">
-                  <label className="form-label">Check In</label>
-                  <input type="date" className="form-control"/>
-                </div>
+      </div>
 
-                <div className="col-md">
-                  <label className="form-label">Check Out</label>
-                  <input type="date" className="form-control"/>
-                </div>
 
-                <div className="col-md">
-                  <label className="form-label">Adults</label>
-                  <select className="form-select">
-                    {[1,2,3,4,5,6,7,8].map(n => <option key={n}>{n}</option>)}
-                  </select>
-                </div>
+      {/* EXPERIENCE CARDS */}
+      <div className="container py-5">
+        <div className="row g-4">
 
-                <div className="col-md">
-                  <label className="form-label">Children</label>
-                  <select className="form-select">
-                    {[0,1,2,3].map(n => <option key={n}>{n}</option>)}
-                  </select>
-                </div>
-
-                <div className="col-md">
-                  <label className="form-label">Promo Code</label>
-                  <input type="text" className="form-control"/>
-                </div>
-
-                <div className="col-md-auto">
-                  <button type="submit" className="btn btn-dark px-4">
-                    BOOK NOW
-                  </button>
-                </div>
-
-              </div>
-            </form>
-
+          <div className="col-md-4">
+            <div className="exp-card">
+              <img src={img2} alt="pool"/>
+              <h5>Luxury Pool</h5>
+              <p>Relax in our serene infinity pool.</p>
+            </div>
           </div>
+
+          <div className="col-md-4">
+            <div className="exp-card">
+              <img src={img3} alt="garden"/>
+              <h5>Garden View</h5>
+              <p>Enjoy peaceful nature surroundings.</p>
+            </div>
+          </div>
+
+          <div className="col-md-4">
+            <div className="exp-card">
+              <img src={img1} alt="rooms"/>
+              <h5>Royal Rooms</h5>
+              <p>Experience unmatched comfort and style.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
+      {/* FULL WIDTH PARALLAX */}
+      <div 
+        className="parallax-section"
+        style={{ backgroundImage: `url(${img2})` }}
+      >
+        <div className="parallax-content">
+          <h2>Escape to Paradise</h2>
+          <button className="btn btn-light mt-3">Book Your Stay</button>
+        </div>
+      </div>
+
+
+      {/* FEATURE SECTION */}
+      <div className="container py-5">
+        <div className="row align-items-center">
+
+          <div className="col-md-6">
+            <img src={img3} className="img-fluid rounded"/>
+          </div>
+
+          <div className="col-md-6">
+            <h3>World Class Hospitality</h3>
+            <p>
+              From fine dining to luxury accommodations, every detail is crafted
+              to give you a memorable stay.
+            </p>
+          </div>
+
         </div>
       </div>
 
