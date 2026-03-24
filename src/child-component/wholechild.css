@@ -24,7 +24,7 @@
 
 /* Home page */
 
-/* SPLIT HERO */
+/* SPLIT Home */
 .split-home {
   display: flex;
   min-height: 90vh;
@@ -97,32 +97,93 @@
 
 /* Accommodation Page */
 
-html {
-  scroll-behavior: smooth;
+/* GENERAL */
+body {
+  font-family: 'Segoe UI', sans-serif;
 }
 
-/* Card hover effect */
+.container {
+  max-width: 1100px;
+}
+
+/* HEADINGS */
+h1, h2 {
+  letter-spacing: 1px;
+}
+
+/* BUTTONS */
+.btn {
+  border-radius: 0;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+/* CARDS */
 .card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: none;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.card img {
+  height: 220px;
+  object-fit: cover;
 }
 
 .card:hover {
-  transform: translateY(-10px);
+  transform: translateY(-8px);
   box-shadow: 0 10px 25px rgba(0,0,0,0.15);
 }
 
-/* Mobile text fix */
-@media (max-width: 576px) {
+/* SECTION SPACING */
+.container.py-5 {
+  padding-top: 60px !important;
+  padding-bottom: 60px !important;
+}
+
+/* TEXT */
+.text-muted {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* SELECTED ROOM BOX */
+.selected-room {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+/* IMAGES */
+img {
+  border-radius: 8px;
+}
+
+/* ACTIVITIES SECTION */
+.row img {
+  transition: transform 0.3s ease;
+}
+
+.row img:hover {
+  transform: scale(1.05);
+}
+
+/* RESPONSIVE FIX */
+@media (max-width: 768px) {
   h1 {
-    font-size: 1.5rem;
+    font-size: 24px;
   }
 
   h2 {
-    font-size: 1.3rem;
+    font-size: 20px;
   }
 
-  p {
-    font-size: 0.9rem;
+  .card img {
+    height: 180px;
   }
 }
 
@@ -158,97 +219,90 @@ html {
 
 /* Dining Page */
 
-/* HERO */
-.dining-hero {
-  height: 70vh;
+
+.dining {
+  height: 80vh;
   background-size: cover;
   background-position: center;
   position: relative;
 }
 
 .overlay {
+  background: rgba(0,0,0,0.5);
   position: absolute;
   width: 100%;
   height: 100%;
-  background: rgba(0,0,0,0.5);
 }
 
-.hero-text {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+.title-text {
+  position: relative;
+  z-index: 2;
   color: white;
   text-align: center;
+  top: 40%;
 }
 
-/* DINING CARDS */
 .dining-card {
-  position: relative;
   overflow: hidden;
   border-radius: 10px;
 }
 
 .dining-card img {
   width: 100%;
-  transition: 0.4s;
-}
-
-.dining-card:hover img {
-  transform: scale(1.1);
+  height: 250px;
+  object-fit: cover;
 }
 
 .card-content {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
   padding: 15px;
-  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
-  color: white;
-}
-
-/* FOOD GALLERY */
-.food-card {
-  overflow: hidden;
-  border-radius: 12px;
+  background: white;
+  text-align: center;
 }
 
 .food-card img {
   width: 100%;
-  transition: 0.4s;
-  border-radius: 12px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
 }
 
-.food-card:hover img {
-  transform: scale(1.1);
-}
-
-/* HIGHLIGHT SECTION */
 .highlight-section {
-  background: url("../assets/boat-area.avif") center/cover no-repeat;
-  padding: 80px 0;
-  position: relative;
+  background: black;
+  padding: 60px 0;
 }
 
-.highlight-section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0,0,0,0.6);
+
+/* MENU CARD */
+.menu-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
 }
 
-.highlight-section .container {
-  position: relative;
-  z-index: 2;
+.menu-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
 }
 
-/* MOBILE */
-@media (max-width: 576px) {
-  .dining-hero {
-    height: 50vh;
-  }
+.menu-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
 
-  .hero-text h1 {
-    font-size: 1.8rem;
-  }
+/* CONTENT */
+.menu-content {
+  padding: 15px;
+  text-align: center;
+}
+
+.menu-content h5 {
+  margin-bottom: 10px;
+}
+
+.menu-content p {
+  font-size: 14px;
+  color: #666;
 }

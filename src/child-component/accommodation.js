@@ -1,8 +1,7 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import "./wholechild.css";
-
 
 import pool from "../assets/pool.webp";
 import executive from "../assets/executive.webp";
@@ -11,26 +10,40 @@ import royal from "../assets/royal.webp";
 import garden from "../assets/garden.webp";
 import king from "../assets/king.webp";
 import ocean from "../assets/ocean.webp";
+import game from "../assets/game-area.webp";
+import game1 from "../assets/game-1.webp";
 
 function Accommodation() {
+
+  const [selectedRoom, setSelectedRoom] = useState(null);
 
   useEffect(() => {
     AOS.init({
       duration: 1000,
       once: true,
     });
-    AOS.refresh();
   }, []);
+
+  const rooms1 = [
+    { img: executive, name: "Executive Palace Suite", price: 5000 },
+    { img: palace, name: "Premium Palace Suite", price: 7000 },
+    { img: royal, name: "Royal Villa", price: 12000 }
+  ];
+
+  const rooms2 = [
+    { img: garden, name: "Garden Suite", price: 4000 },
+    { img: king, name: "Luxury Room", price: 6000 },
+    { img: ocean, name: "Ocean View Suite", price: 9000 }
+  ];
 
   return (
     <>
-
       {/* SECTION 1 */}
       <div className="container py-5">
         <div className="row align-items-center">
 
           <div className="col-12 col-md-6 mb-4 mb-md-0" data-aos="fade-right">
-            <img src={pool} alt="Hotel" className="img-fluid rounded w-100"/>
+            <img src={pool} alt="pool view" className="img-fluid rounded w-100"/>
           </div>
 
           <div className="col-12 col-md-6 text-center text-md-start" data-aos="fade-left">
@@ -49,95 +62,85 @@ function Accommodation() {
         </div>
       </div>
 
-
       {/* SECTION 2 */}
       <div className="container py-5">
         <div className="row align-items-center flex-column-reverse flex-md-row">
 
           <div className="col-12 col-md-6 text-center text-md-start" data-aos="fade-up">
             <h2 className="fw-bold">SOLANKI-STYLED SPACES</h2>
-
             <p className="text-muted mt-3">
-               Our accommodations offer an array of choices to cater to every discerning guest, making us a standout among 5 Star Hotels in Mahabalipuram. Our chic rooms feature exquisite Rajasthani artistry and provide serene views of the pool and garden. Our suites are perfect for longer stays, complete with private balconies that offer a unique perspective of our meticulously crafted palace and indulgent bathtubs for relaxation. For families planning a wedding, we invite you to our Premium Luxury Villas—choose between the Yuvaraani Villa, adorned with silver accents, or the Yuvaraaja Villa, with its golden accents. Each of these villas provides a magnificent gateway to our outdoor wedding lawn, where celebrations are nothing short of grand.
+              Our accommodations offer an array of choices to cater to every discerning guest, making us a standout among 5 Star Hotels in Mahabalipuram. Our chic rooms feature exquisite Rajasthani artistry and provide serene views of the pool and garden. Our suites are perfect for longer stays, complete with private balconies that offer a unique perspective of our meticulously crafted palace and indulgent bathtubs for relaxation. For families planning a wedding, we invite you to our Premium Luxury Villas—choose between the Yuvaraani Villa, adorned with silver accents, or the Yuvaraaja Villa, with its golden accents. Each of these villas provides a magnificent gateway to our outdoor wedding lawn, where celebrations are nothing short of grand.
             </p>
-
-            <button className="btn btn-outline-dark mt-3 px-4">Explore</button>
           </div>
 
           <div className="col-12 col-md-6 mb-4 mb-md-0" data-aos="zoom-in">
-            <img src={garden} alt="Rooms" className="img-fluid rounded w-100"/>
+            <img src={garden} alt="garden view" className="img-fluid rounded w-100"/>
           </div>
 
         </div>
       </div>
 
-
-      {/* CAROUSEL */}
+      {/* ROOMS */}
       <div className="container mb-5">
-        <div id="luxuryCarousel" className="carousel slide" data-bs-ride="carousel">
+        <h2 className="text-center mb-4">Our Rooms</h2>
 
-          <div className="carousel-inner">
+        <div className="row">
+          {[...rooms1, ...rooms2].map((room, i) => (
+            <div className="col-md-4 mb-4" key={i}>
+              <div className="card shadow-sm h-100">
+                <img src={room.img} className="card-img-top" alt={room.name}/>
+                <div className="card-body text-center">
+                  <h6>{room.name}</h6>
+                  <p>₹{room.price}</p>
 
-            {/* Slide 1 */}
-            <div className="carousel-item active">
-              <div className="row g-3">
-
-                {[executive, palace, royal].map((img, i) => (
-                  <div
-                    className="col-12 col-sm-6 col-lg-4"
-                    key={i}
-                    data-aos="fade-up"
-                    data-aos-delay={i * 100}
+                  <button
+                    className="btn btn-dark"
+                    onClick={() => setSelectedRoom(room)}
                   >
-                    <div className="card border-0 shadow-sm h-100">
-                      <img src={img} className="card-img-top img-fluid" alt="room"/>
-                      <div className="card-body text-center">
-                        <h6 className="mb-0">
-                          {["Executive Palace Suite", "Premium Palace Suite", "Royal Villa"][i]}
-                        </h6>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-
+                    Select
+                  </button>
+                </div>
               </div>
             </div>
+          ))}
+        </div>
 
-            {/* Slide 2 */}
-            <div className="carousel-item">
-              <div className="row g-3">
+        {/* SELECTED ROOM DISPLAY */}
+        {selectedRoom && (
+          <div className="text-center mt-4">
+            <h4>Selected Room:</h4>
+            <p>{selectedRoom.name}</p>
+            <p>₹{selectedRoom.price} / night</p>
+          </div>
+        )}
+      </div>
 
-                {[garden, king, ocean].map((img, i) => (
-                  <div
-                    className="col-12 col-sm-6 col-lg-4"
-                    key={i}
-                    data-aos="fade-up"
-                    data-aos-delay={i * 100}
-                  >
-                    <div className="card border-0 shadow-sm h-100">
-                      <img src={img} className="card-img-top img-fluid" alt="room"/>
-                      <div className="card-body text-center">
-                        <h6 className="mb-0">
-                          {["Garden Suite", "Luxury Room", "Ocean View Suite"][i]}
-                        </h6>
-                      </div>
-                    </div>
-                  </div>
-                ))}
+      {/* ACTIVITIES */}
+      <div className="container">
+        <div className="row align-items-start">
 
-              </div>
-            </div>
-
+          <div className="col-lg-6 mb-4">
+            <h2>ACTIVITIES FOR ALL AGES</h2>
+            <p className="text-muted mt-3">
+            Among the beach resorts in Mahabalipuram, our palace stands out as the best,
+            thanks to the diverse range of activities we offer. Children can enjoy a
+            variety of fun activities at our Kids Club, including a Ball Pit, Building
+            Blocks, Legos, and more. Meanwhile, adults seeking relaxation can partake in
+            indoor games like Carrom and Monopoly, as well as outdoor activities such as
+            Beach Volleyball and Kite Flying.
+            </p>
           </div>
 
-          {/* Controls */}
-          <button className="carousel-control-prev" type="button" data-bs-target="#luxuryCarousel" data-bs-slide="prev">
-            <span className="carousel-control-prev-icon"></span>
-          </button>
-
-          <button className="carousel-control-next" type="button" data-bs-target="#luxuryCarousel" data-bs-slide="next">
-            <span className="carousel-control-next-icon"></span>
-          </button>
+          <div className="col-lg-6">
+            <div className="row g-4">
+              <div className="col-md-6">
+                <img src={game} className="img-fluid w-100" alt="game"/>
+              </div>
+              <div className="col-md-6">
+                <img src={game1} className="img-fluid w-100" alt="game"/>
+              </div>
+            </div>
+          </div>
 
         </div>
       </div>
