@@ -1,17 +1,16 @@
 /* Navbar  */
-/* transparent initially */
+
 .nav-transparent {
   transition: 0.4s;
 }
 
-/* dark after scroll */
 .nav-dark {
   background: rgba(0,0,0,0.9);
   backdrop-filter: blur(60px);
   transition: 0.4s;
 }
 
-/* nav links */
+
 .nav-link {
   color: white !important;
   margin: 0 10px;
@@ -24,7 +23,7 @@
 
 /* Home page */
 
-/* SPLIT Home */
+
 .split-home {
   display: flex;
   min-height: 90vh;
@@ -48,7 +47,7 @@
   object-fit: cover;
 }
 
-/* EXPERIENCE CARDS */
+
 .exp-card {
   text-align: center;
   transition: 0.3s;
@@ -63,7 +62,7 @@
   transform: translateY(-10px);
 }
 
-/* PARALLAX */
+
 .parallax-section {
   height: 60vh;
   background-size: cover;
@@ -78,7 +77,7 @@
   text-align: center;
 }
 
-/* MOBILE */
+
 @media (max-width: 768px) {
   .split-home {
     flex-direction: column;
@@ -94,10 +93,45 @@
 }
 
 
+.service-card {
+  padding: 30px;
+  border-radius: 15px;
+  background: #fff;
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+ 
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+
+  
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.review-section {
+  background: linear-gradient(135deg, #1a1a24, #111);
+  border-radius: 25px;
+  color: #f8f9fa;
+}
+
+.review-card {
+  max-width: 600px;
+  margin: auto;
+  padding: 40px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.1);
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
 
 /* Accommodation Page */
 
-/* GENERAL */
+
 body {
   font-family: 'Segoe UI', sans-serif;
 }
@@ -106,12 +140,12 @@ body {
   max-width: 1100px;
 }
 
-/* HEADINGS */
+
 h1, h2 {
   letter-spacing: 1px;
 }
 
-/* BUTTONS */
+
 .btn {
   border-radius: 0;
   transition: all 0.3s ease;
@@ -121,7 +155,7 @@ h1, h2 {
   transform: scale(1.05);
 }
 
-/* CARDS */
+
 .card {
   border: none;
   overflow: hidden;
@@ -138,19 +172,19 @@ h1, h2 {
   box-shadow: 0 10px 25px rgba(0,0,0,0.15);
 }
 
-/* SECTION SPACING */
+
 .container.py-5 {
   padding-top: 60px !important;
   padding-bottom: 60px !important;
 }
 
-/* TEXT */
+
 .text-muted {
   font-size: 15px;
   line-height: 1.6;
 }
 
-/* SELECTED ROOM BOX */
+
 .selected-room {
   background: #f8f9fa;
   padding: 20px;
@@ -158,12 +192,12 @@ h1, h2 {
   margin-top: 20px;
 }
 
-/* IMAGES */
+
 img {
   border-radius: 8px;
 }
 
-/* ACTIVITIES SECTION */
+
 .row img {
   transition: transform 0.3s ease;
 }
@@ -172,7 +206,7 @@ img {
   transform: scale(1.05);
 }
 
-/* RESPONSIVE FIX */
+
 @media (max-width: 768px) {
   h1 {
     font-size: 24px;
@@ -272,7 +306,7 @@ img {
 }
 
 
-/* MENU CARD */
+
 .menu-card {
   background: white;
   border-radius: 12px;
@@ -292,7 +326,7 @@ img {
   object-fit: cover;
 }
 
-/* CONTENT */
+
 .menu-content {
   padding: 15px;
   text-align: center;
